@@ -117,6 +117,15 @@ npm run dev
 
 ---
 
+## Demo Media
+
+Below is a sample demo video included in this repository. Play it inline or download it from the `videos/` folder.
+
+<video controls width="720" src="videos/8073141-hd_1080_1920_24fps.mp4">Your browser does not support the video tag. <a href="videos/8073141-hd_1080_1920_24fps.mp4">Download demo</a></video>
+
+If you prefer an animated GIF or a shorter MP4, tell me which file to embed and I will update the README accordingly.
+
+
 ## Deployment Notes
 
 - Use environment variables for production ImageKit keys and MongoDB Atlas URI.
@@ -144,6 +153,6 @@ Contributions welcome. Open issues or submit PRs with descriptive titles and tes
 
 MIT — See LICENSE file.
 
----
 
-If you want additional visuals (badges, cover image, demo GIF), I added a simple SVG cover to the repo; tell me which demo media you'd like embedded and I can update the README to include it.
+
+
