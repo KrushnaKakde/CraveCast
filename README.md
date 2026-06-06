@@ -146,4 +146,4 @@ MIT — See LICENSE file.
 
 ---
 
-If you want, I can also generate a README cover image, badges, and a short project poster for your GitHub README to make it more attractive.
+If you want additional visuals (badges, cover image, demo GIF), I added a simple SVG cover to the repo; tell me which demo media you'd like embedded and I can update the README to include it.
