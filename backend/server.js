@@ -1,10 +1,10 @@
+require('dotenv').config();
+
 const app = require('./src/app');
 const connectDB = require('./src/db/db');
-require("dotenv").config();
 
 // Connect to the database
 connectDB();
-    
 
 app.get('/', (req, res) => {
     res.send('Hello World!');

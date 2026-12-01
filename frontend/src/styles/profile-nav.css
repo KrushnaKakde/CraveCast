@@ -1,0 +1,106 @@
+@import './theme.css';
+
+:root {
+  --profile-nav-height: 70px;
+}
+
+.profile-nav {
+  position: fixed;
+  z-index: 50;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  height: var(--profile-nav-height);
+  min-height: var(--profile-nav-height);
+  margin-bottom: 0;
+  padding: 8px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, .96);
+  border-top: 1px solid rgba(49, 104, 88, .12);
+  box-shadow: 0 -7px 24px rgba(19, 78, 63, .08);
+  backdrop-filter: blur(16px);
+}
+
+.profile-nav a {
+  min-width: 115px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 18px;
+  color: #5b403e;
+  border-radius: 10px;
+  font-family: 'Space Grotesk', var(--font-stack);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color .16s ease, background-color .16s ease;
+}
+
+.profile-nav a:hover {
+  color: #134e3f;
+  background: #b5efda;
+}
+
+.profile-nav svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.profile-nav a:focus-visible {
+  outline: 3px solid rgba(49, 104, 88, .35);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --profile-nav-height: calc(65px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .profile-nav {
+    height: var(--profile-nav-height);
+    min-height: var(--profile-nav-height);
+    align-items: stretch;
+    justify-content: center;
+    padding: 6px 10px max(6px, env(safe-area-inset-bottom));
+  }
+
+  .profile-nav a {
+    min-width: 0;
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 8px;
+    color: #77615e;
+    font-size: 9px;
+  }
+
+  .profile-nav a:hover {
+    color: #316858;
+    background: transparent;
+    transform: translateY(-1px);
+  }
+
+  .profile-nav svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .profile-nav span {
+    font-size: 9px;
+  }
+}

@@ -1,0 +1,312 @@
+.login-main {
+  padding-top: 4px;
+  padding-bottom: 26px;
+}
+
+.user-login-page {
+  --registration-accent: #b91c2a;
+  --registration-focus: rgb(185 28 42 / 18%);
+}
+
+.partner-login-page {
+  --registration-accent: #286856;
+  --registration-focus: rgb(49 104 88 / 18%);
+}
+
+.login-shell {
+  min-height: 650px;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  border-radius: 28px;
+}
+
+.login-showcase {
+  justify-content: space-between;
+  padding: 40px;
+  background: linear-gradient(155deg, #f3f0eb, #f7f4ee);
+}
+
+.user-login-showcase {
+  background: linear-gradient(160deg, #f5f2ec, #efede8);
+}
+
+.partner-login-showcase {
+  background: linear-gradient(160deg, #edf1ee, #f4f2ed);
+}
+
+.user-login-page .showcase-eyebrow {
+  background: #e2e5df;
+  color: #286856;
+}
+
+.partner-login-page .showcase-eyebrow {
+  background: #286856;
+  color: #fff;
+}
+
+.login-showcase .showcase-eyebrow {
+  margin-bottom: 19px;
+}
+
+.login-showcase h2 {
+  margin: 0 0 10px;
+  color: #282724;
+  font-size: clamp(1.8rem, 2.4vw, 2.45rem);
+}
+
+.user-login-showcase h2 { color: #282724; }
+.partner-login-showcase h2 { color: #286856; }
+
+.login-showcase .showcase-description {
+  max-width: 490px;
+  line-height: 1.7;
+}
+
+.login-showcase-image {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin: 28px 0 22px;
+  border-color: rgb(49 104 88 / 12%);
+  border-radius: 17px;
+}
+
+.user-login-showcase .login-showcase-image {
+  background: linear-gradient(145deg, #fff5df, #f4e8d6);
+}
+
+.partner-login-showcase .login-showcase-image {
+  background: linear-gradient(145deg, #dcece4, #f4e8d6);
+}
+
+.login-showcase-image img {
+  position: absolute;
+  inset: 0;
+}
+
+.login-showcase-image::after {
+  inset: 60% 0 0;
+  background: linear-gradient(transparent, rgb(19 78 63 / 70%));
+}
+
+.login-showcase-image .showcase-image-caption {
+  right: 12px;
+  bottom: 12px;
+  left: 14px;
+  gap: 7px;
+  font-size: .78rem;
+}
+
+.login-showcase-image .showcase-image-caption > span {
+  flex: 0 0 auto;
+}
+
+.user-login-showcase .showcase-image-caption > span { color: #facc15; }
+.partner-login-showcase .showcase-image-caption > span { color: #b5efda; }
+
+.login-benefits {
+  gap: 13px;
+  margin-top: auto;
+}
+
+.login-benefits li {
+  gap: 12px;
+  font-size: .87rem;
+}
+
+.login-benefits li > span {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgb(49 104 88 / 22%);
+  background: #fffdf9;
+  color: #316858;
+}
+
+.login-benefits li:nth-child(2) > span {
+  border-color: rgb(185 28 42 / 22%);
+  color: #b91c2a;
+}
+
+.login-form-panel {
+  padding: 48px 50px;
+}
+
+.login-panel-content {
+  width: 100%;
+  margin: auto 0;
+}
+
+.login-form-heading {
+  flex-wrap: wrap;
+  margin-bottom: 0;
+  padding-bottom: 23px;
+}
+
+.login-form-heading h1 {
+  font-size: clamp(1.9rem, 2.7vw, 2.45rem);
+}
+
+.login-form-heading p { font-size: .94rem; }
+
+.login-form {
+  gap: 21px;
+  margin-top: 25px;
+}
+
+.login-form .registration-field input {
+  height: 60px;
+}
+
+.login-form .registration-submit {
+  min-height: 61px;
+  width: 100%;
+  margin-top: 1px;
+}
+
+.user-login-page .registration-field input:focus-visible {
+  border-color: #b91c2a;
+  box-shadow: 0 0 0 4px rgb(185 28 42 / 14%);
+}
+
+.partner-login-page .registration-field input:focus-visible {
+  border-color: #316858;
+  box-shadow: 0 0 0 4px rgb(49 104 88 / 15%);
+}
+
+.login-create-account {
+  margin-top: 26px;
+  padding-top: 22px;
+}
+
+.user-login-page .login-create-account a { color: #b91c2a; }
+.user-login-page .login-create-account a:hover { color: #8f1521; }
+
+.partner-login-benefits {
+  gap: 15px;
+}
+
+.partner-login-benefits li {
+  align-items: flex-start;
+}
+
+.partner-login-benefits li > span {
+  background: #b5efda;
+  color: #286856;
+}
+
+.partner-login-benefits li > div {
+  display: grid;
+  gap: 2px;
+}
+
+.partner-login-benefits strong {
+  color: #292724;
+  font-size: .83rem;
+  font-weight: 600;
+}
+
+.partner-login-benefits small {
+  color: #705a56;
+  font-size: .76rem;
+  line-height: 1.45;
+}
+
+.partner-trust-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid rgb(91 64 62 / 13%);
+  color: #705a56;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .035em;
+}
+
+.partner-trust-note span:last-child { color: #286856; }
+
+.partner-support-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 23px;
+  padding: 14px 16px;
+  border: 1px solid rgb(91 64 62 / 13%);
+  border-radius: 12px;
+  background: #f7f4ef;
+  color: #705a56;
+  font-size: .8rem;
+}
+
+.partner-support-note > span:first-child {
+  color: #316858;
+  font-size: 1.05rem;
+}
+
+.partner-support-label {
+  margin-left: auto;
+  color: #286856;
+  font-weight: 600;
+  text-align: right;
+}
+
+@media (max-width: 1100px) {
+  .login-shell { min-height: 630px; }
+  .login-showcase { padding: 34px; }
+  .login-form-panel { padding: 38px 34px; }
+  .login-form-heading { flex-direction: row; align-items: center; }
+  .login-showcase-image { height: auto; }
+}
+
+@media (max-width: 900px) {
+  .login-shell { max-width: 700px; min-height: 0; grid-template-columns: 1fr; }
+  .login-showcase-image { max-height: 300px; }
+  .login-showcase-copy { width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .login-main { padding-top: 8px; }
+  .login-shell { min-height: 0; }
+  .login-showcase { padding: 30px 28px 26px; }
+  .login-showcase-image { height: auto; }
+  .login-benefits { grid-template-columns: 1fr; }
+  .partner-login-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .partner-trust-note { margin-top: 18px; }
+  .login-form-panel { padding: 32px 28px; }
+  .login-form-heading { flex-direction: row; }
+  .login-create-account { margin-top: 22px; }
+}
+
+@media (max-width: 480px) {
+  .login-main { padding-top: 8px; }
+  .login-showcase { padding: 25px 20px 23px; }
+  .login-showcase-image { height: auto; margin: 19px 0; }
+  .login-benefits { gap: 9px; }
+  .login-benefits li { font-size: .82rem; }
+  .partner-login-benefits { grid-template-columns: 1fr; }
+  .partner-login-benefits strong { font-size: .81rem; }
+  .partner-login-benefits small { font-size: .74rem; }
+  .partner-trust-note { align-items: flex-start; flex-direction: column; }
+  .login-form-panel { padding: 27px 20px; }
+  .login-form-heading { gap: 14px; }
+  .login-form-heading h1 { font-size: 1.8rem; }
+  .login-form-heading p { font-size: .87rem; }
+  .login-form-heading .registration-switch { align-self: flex-start; }
+  .login-form { gap: 17px; margin-top: 22px; }
+  .login-form .registration-field input { height: 53px; }
+  .login-form .registration-submit { min-height: 55px; }
+  .partner-support-note { flex-wrap: wrap; gap: 8px; padding: 12px; font-size: .74rem; }
+  .partner-support-label { width: 100%; margin-left: 25px; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-page *,
+  .login-page *::before,
+  .login-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
