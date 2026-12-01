@@ -1,148 +1,180 @@
 # CraveCast
 
-Version 0.2.0 — Short-form video food discovery platform for food lovers, creators, and restaurants.
+![CraveCast — food discovery in motion](assets/cover.svg)
+
+<p align="center">
+  <strong>Discover the dish. Meet the kitchen. Feel the craving.</strong><br />
+  A video-first food discovery app connecting food lovers with local food partners.
+</p>
+
+<p align="center">
+  <img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-b91c2a?style=for-the-badge" />
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca?style=for-the-badge&logo=react&logoColor=white" />
+  <img alt="Node.js and Express" src="https://img.shields.io/badge/API-Node.js%20%2B%20Express-39703a?style=for-the-badge&logo=nodedotjs&logoColor=white" />
+  <img alt="MongoDB" src="https://img.shields.io/badge/data-MongoDB-13aa52?style=for-the-badge&logo=mongodb&logoColor=white" />
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#get-started">Get started</a> ·
+  <a href="#api-overview">API</a> ·
+  <a href="#project-layout">Project layout</a>
+</p>
 
 ---
 
-## Elevator Pitch
+## What is CraveCast?
 
-CraveCast is a video-first food discovery platform that helps users discover dishes through short, authentic reels. Restaurants and creators showcase food visually to build trust, drive visits, and grow audiences. CraveCast replaces text-only reviews with engaging, shareable video content.
+CraveCast makes food discovery visual. Food partners publish short videos of their dishes, and users browse a vertical reel feed, like and save dishes, and visit partner profiles.
 
----
+The project is at **version 0.2.0**. This README describes what is implemented today; planned features are kept separate so the project status is clear.
 
-## Highlights & Value
+## Features
 
-- Video-first discovery — users watch a short reel before deciding where to eat.
-- Creator ecosystem — food creators build an audience and monetize through partnerships.
-- Restaurant growth — partners publish short clips to increase visibility and drive customers.
-- Trust and authenticity — user-generated video reduces fake-review problems.
+### For food lovers
 
----
+- Create an account and sign in
+- Browse food reels in a vertical video feed
+- Like and save dishes
+- Revisit saved dishes
+- View food-partner profiles and their published dishes
 
-## Product Snapshot
+### For food partners
 
-- Platform: Web (React + Vite) frontend, Node.js + Express backend
-- Database: MongoDB (Atlas or local)
-- Media: ImageKit for storage (with local dev fallback)
-- Auth: JWT via cookies, bcrypt for password hashing
-- Uploads: Multer for multipart handling, ImageKit for CDN & optimization
+- Create a partner account and sign in
+- Publish a dish with a video, name, and description
+- View a partner profile and published dishes
 
----
+## How it works
 
-## Key Features (user-facing)
+```text
+React + Vite frontend
+        │  HTTP requests and cookie credentials
+        ▼
+Node.js + Express API ───── MongoDB via Mongoose
+        │
+        └────────────────── ImageKit for uploaded media
+```
 
-- User accounts: register, login, profile
-- Browse feed: personalized & trending reels
-- Upload reels: file upload flow, reels include name, description, video
-- Social: like, save, follow, and comment
-- Restaurants: partner accounts, menu & media management, analytics dashboard
+| Layer | Technologies |
+|---|---|
+| Web app | React 19, React Router, Vite, Axios |
+| API | Node.js, Express 5 |
+| Data | MongoDB, Mongoose |
+| Login | JWT cookies, bcryptjs |
+| Video uploads | Multer, ImageKit |
 
----
+## Get started
 
-## Tech Stack
+### Requirements
 
-**Frontend**
-- React (component-based UI)
-- Vite (dev tooling)
-- Tailwind CSS (recommended styling approach)
-- Axios (HTTP client)
+- Node.js **20.19+** (or **22.12+**) and npm
+- MongoDB running locally or an Atlas connection string
+- ImageKit credentials to upload and serve real videos
 
-**Backend**
-- Node.js + Express
-- MongoDB + Mongoose
-- ImageKit (media storage) with Multer for uploads
-- JWT / bcryptjs for authentication
-- dotenv, cookie-parser, cors, uuid
-
----
-
-## Architecture Overview
-
-- Frontend (React): Routes for pages (home, register, login, create-food, profile).
-- Backend (Express): REST API endpoints under `/api/*` for auth, uploads, feed, interactions.
-- Database (MongoDB): Collections for users, food partners, reels, likes, saves, comments.
-- Media Storage: ImageKit for production; in development the server falls back to a mock URL if ImageKit is unreachable.
-
----
-
-## Database Collections (core)
-
-- `users` — app users (email, password, profile)
-- `foodpartners` — restaurants/business accounts and metadata
-- `foods` — reels (name, description, video URL, partner ref, counts)
-- `likes` — mapping user↔food
-- `saves` — mapping user↔food
-- `comments` — user comments on reels
-
----
-
-## Local Setup (developer)
-
-Prerequisites: Node.js (>=18), npm, MongoDB (local or Atlas).
-
-1. Clone the repo
+### 1. Get the code
 
 ```bash
 git clone https://github.com/KrushnaKakde/CraveCast.git
 cd CraveCast
 ```
 
-2. Backend
+### 2. Configure and run the API
 
 ```bash
 cd backend
 npm install
-# copy .env.example to .env and edit if needed
-# for local dev use MONGODB_URI=mongodb://127.0.0.1:27017/CraveCast
-npm run dev # or: npx nodemon server.js
 ```
 
-3. Frontend
+From the `backend` directory, copy `.env.example` to `.env`, then set the values. In PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+```dotenv
+JWT_SECRET=replace-with-a-long-random-secret
+MONGODB_URI=mongodb://127.0.0.1:27017/cravecast
+IMAGEKIT_PUBLIC_KEY=your-imagekit-public-key
+IMAGEKIT_PRIVATE_KEY=your-imagekit-private-key
+IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/your-imagekit-id
+```
+
+For Atlas, use the connection string from your Atlas cluster instead of the local MongoDB URI. Keep `.env` private; never commit credentials.
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+The API listens on `http://localhost:3000`.
+
+### 3. Run the web app
+
+In a second terminal:
 
 ```bash
 cd frontend
 npm install
 npm run dev
-# open http://localhost:5173
 ```
 
----
+Open [http://localhost:5173](http://localhost:5173).
 
-## How to Use (demo flow)
+### Try the app
 
-1. Create a food partner account (or a user account)
-2. Log in (token cookie is set)
-3. Food partner → Create Food → Upload a short video and metadata
-4. User → Browse feed → View reels → Like / Save / Visit partner profile
+1. Register a **food partner** and sign in.
+2. Open **Create food** and publish a dish video.
+3. Register or sign in as a **user**.
+4. Browse the feed, like or save a dish, and visit the partner profile.
 
----
+> **Note:** Food feed, saved items, and partner profiles require a signed-in user. Video upload requires a signed-in food partner and working MongoDB/ImageKit configuration. Without ImageKit, the development fallback uses a placeholder URL rather than storing a playable video.
 
-## Deployment Notes
+## API overview
 
-- Use environment variables for production ImageKit keys and MongoDB Atlas URI.
-- Configure a production `CLIENT_URL` for CORS and set secure cookie flags (`sameSite=None`, `secure=true`).
-- Consider hosting frontend on Vercel/Netlify, backend on Heroku/Render/DigitalOcean App Platform, and media via ImageKit/CDN.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `POST` | `/api/auth/user/register` | Register a user |
+| `POST` | `/api/auth/user/login` | Sign in as a user |
+| `GET` | `/api/auth/user/logout` | Sign out a user |
+| `POST` | `/api/auth/food-partner/register` | Register a food partner |
+| `POST` | `/api/auth/food-partner/login` | Sign in as a food partner |
+| `GET` | `/api/auth/food-partner/logout` | Sign out a food partner |
+| `GET` | `/api/food` | Get the food feed (user login required) |
+| `POST` | `/api/food` | Publish a food video (partner login required) |
+| `POST` | `/api/food/like` | Like or unlike a dish (user login required) |
+| `POST` | `/api/food/save` | Save or unsave a dish (user login required) |
+| `GET` | `/api/food/save` | Get saved dishes (user login required) |
+| `GET` | `/api/food-partner/:id` | Get a partner profile (user login required) |
 
----
+## Project layout
 
-## Roadmap (short-term)
+```text
+CraveCast/
+├── assets/                 # Repository artwork
+├── backend/
+│   ├── src/controllers/    # API handlers
+│   ├── src/middlewares/    # Authentication middleware
+│   ├── src/models/         # Mongoose models
+│   ├── src/routes/         # Express routes
+│   └── src/services/       # Media storage integration
+└── frontend/
+    └── src/
+        ├── components/     # Shared UI
+        ├── pages/          # Auth, feed, and partner pages
+        ├── routes/         # Client-side routes
+        └── styles/         # App styles and theme
+```
 
-- Improve recommendation engine
-- Add location-based feeds
-- Creator monetization & analytics
-- Mobile app (React Native)
+## Current scope and roadmap
 
----
+**In progress / planned:** comments, follows, recommendations, location-based discovery, analytics, monetization, and a mobile app. These are ideas for future development and are not represented as working features yet.
 
-## Contribution
+## Contributing
 
-Contributions welcome. Open issues or submit PRs with descriptive titles and tests where applicable.
-
----
+Bug reports and improvements are welcome. Please open an issue before starting a large change, and include clear steps to reproduce bugs.
 
 ## License
 
-MIT — See LICENSE file.
-
-
-
+MIT — see [LICENSE](LICENSE).
